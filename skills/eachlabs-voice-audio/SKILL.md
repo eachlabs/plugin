@@ -1,6 +1,6 @@
 ---
 name: eachlabs-voice-audio
-description: "Text-to-speech, speech-to-text, voice conversion, and audio processing using EachLabs AI models. Supports ElevenLabs TTS, Whisper transcription with diarization, and RVC voice conversion. Use when the user needs TTS, transcription, or voice conversion. Use for any request to create or change speech and voice audio: generate speech, transcribe it or convert a voice with each::labs."
+description: "Text-to-speech, speech-to-text, voice conversion, and audio processing using EachLabs AI models. Supports Gemini TTS, Deepgram and Whisper transcription with diarization, and RVC voice conversion. Use when the user needs TTS, transcription, or voice conversion. Use for any request to create or change speech and voice audio: generate speech, transcribe it or convert a voice with each::labs."
 ---
 
 # EachLabs Voice & Audio
@@ -39,22 +39,16 @@ When a result is an edit of an image or video the person gave, the result card h
 
 | Model | Slug | Best For |
 |-------|------|----------|
-| ElevenLabs TTS | `elevenlabs-text-to-speech` | High quality TTS |
-| ElevenLabs TTS w/ Timestamps | `elevenlabs-text-to-speech-with-timestamp` | TTS with word timing |
-| ElevenLabs Text to Dialogue | `elevenlabs-text-to-dialogue` | Multi-speaker dialogue |
-| ElevenLabs Sound Effects | `elevenlabs-sound-effects` | Sound effect generation |
-| ElevenLabs Voice Design v2 | `elevenlabs-voice-design-v2` | Custom voice design |
+| Gemini 3.1 Flash TTS | `gemini-3-1-flash-text-to-speech` | High quality TTS |
 | Kling V1 TTS | `kling-v1-tts` | Kling text-to-speech |
 | Kokoro 82M | `kokoro-82m` | Lightweight TTS |
-| Play AI Dialog | `play-ai-text-to-speech-dialog` | Dialog TTS |
 | Stable Audio 2.5 | `stable-audio-2-5-text-to-audio` | Text to audio |
 
 ### Speech-to-Text
 
 | Model | Slug | Best For |
 |-------|------|----------|
-| ElevenLabs Scribe v2 | `elevenlabs-speech-to-text-scribe-v2` | Best quality transcription |
-| ElevenLabs STT | `elevenlabs-speech-to-text` | Standard transcription |
+| Deepgram Nova-3 | `deepgram-nova-3-speech-to-text` | Best quality transcription |
 | Wizper with Timestamp | `wizper-with-timestamp` | Timestamped transcription |
 | Wizper | `wizper` | Basic transcription |
 | Whisper | `whisper` | Open-source transcription |
@@ -67,16 +61,7 @@ When a result is an edit of an image or video the person gave, the result card h
 |-------|------|----------|
 | RVC v2 | `rvc-v2` | Voice conversion |
 | Train RVC | `train-rvc` | Train custom voice model |
-| ElevenLabs Voice Clone | `elevenlabs-voice-clone` | Voice cloning |
-| ElevenLabs Voice Changer | `elevenlabs-voice-changer` | Voice transformation |
-| ElevenLabs Voice Design v3 | `elevenlabs-voice-design-v3` | Advanced voice design |
-| ElevenLabs Dubbing | `elevenlabs-dubbing` | Video dubbing |
-| Chatterbox S2S | `chatterbox-speech-to-speech` | Speech to speech |
-| Open Voice | `openvoice` | Open-source voice clone |
 | XTTS v2 | `xtts-v2` | Multi-language voice clone |
-| Stable Audio 2.5 Inpaint | `stable-audio-2-5-inpaint` | Audio inpainting |
-| Stable Audio 2.5 A2A | `stable-audio-2-5-audio-to-audio` | Audio transformation |
-| Audio Trimmer | `audio-trimmer-with-fade` | Audio trimming with fade |
 
 ### Audio Utilities
 
@@ -94,36 +79,34 @@ When a result is an edit of an image or video the person gave, the result card h
 
 ## Examples
 
-### Text-to-Speech with ElevenLabs
+### Text-to-Speech with Gemini 3.1 Flash
 
 Call `run_model` with these arguments:
 
 ```json
 {
-  "model": "elevenlabs-text-to-speech",
+  "model": "gemini-3-1-flash-text-to-speech",
   "version": "0.0.1",
   "input": {
     "text": "Welcome to our product demo. Today we will walk through the key features.",
-    "voice_id": "EXAVITQu4vr4xnSDxMaL",
-    "model_id": "eleven_v3",
-    "stability": 0.5,
-    "similarity_boost": 0.7
+    "voice_name": "Kore",
+    "language_code": "en-US"
   }
 }
 ```
 
-### Transcription with ElevenLabs Scribe
+### Transcription with Deepgram Nova-3
 
 Call `run_model` with these arguments:
 
 ```json
 {
-  "model": "elevenlabs-speech-to-text-scribe-v2",
+  "model": "deepgram-nova-3-speech-to-text",
   "version": "0.0.1",
   "input": {
     "media_url": "https://example.com/recording.mp3",
-    "diarize": true,
-    "timestamps_granularity": "word"
+    "language_code": "en",
+    "diarize": true
   }
 }
 ```
@@ -195,23 +178,6 @@ Call `run_model` with these arguments:
   }
 }
 ```
-
-## ElevenLabs Voice IDs
-
-The `elevenlabs-text-to-speech` model supports these voice IDs. Pass the raw ID string:
-
-| Voice ID | Notes |
-|----------|-------|
-| `EXAVITQu4vr4xnSDxMaL` | Default voice |
-| `9BWtsMINqrJLrRacOk9x` | — |
-| `CwhRBWXzGAHq8TQ4Fs17` | — |
-| `FGY2WhTYpPnrIDTdsKH5` | — |
-| `JBFqnCBsd6RMkjVDRZzb` | — |
-| `N2lVS1w4EtoT3dr4eOWO` | — |
-| `TX3LPaxmHKxFdv7VOQHJ` | — |
-| `XB0fDUnXU5powFXDhCwa` | — |
-| `onwK4e9ZLuTAKqWW03F9` | — |
-| `pFZP5JQG7iQjIQuC4Bku` | — |
 
 ## Security Constraints
 

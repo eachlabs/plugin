@@ -5,8 +5,8 @@ import { test } from "node:test";
 import { FIXTURES, readTree, runConverter } from "./helpers.mjs";
 
 // fixtures/source is a made-up eachlabs/skills checkout that reaches every branch
-// the real skills do not: unknown paths, bad bodies, missing anchors, legacy and
-// each::sense hosts, and each reason to skip a skill. fixtures/expected and
+// the real skills do not: unknown paths, bad bodies, missing anchors, the legacy
+// workflows host, and each reason to skip a skill. fixtures/expected and
 // expected.stdout hold what the converter must produce from it.
 // To accept a deliberate change: UPDATE_GOLDEN=1 node --test scripts/convert/test/golden.test.mjs
 const SOURCE = join(FIXTURES, "source");

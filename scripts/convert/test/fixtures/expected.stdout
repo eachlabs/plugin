@@ -6,15 +6,13 @@ converted: 4
   legacy-workflows (workflows)
   no-h2 (model)
   synthetic-model (model, references/MODELS.md)
-deferred: 1
-  sense-skill: each::sense is deferred
 skipped: 5
   no-description: frontmatter without name or description
   no-frontmatter: no frontmatter
   no-host-skill: calls no known host; nothing to convert
   no-skill-file: no SKILL.md
   wrong-name: frontmatter name does not match folder wrong-name
-TODO(contract): 12
+TODO(contract): 11
   eachlabs-workflows/SKILL.md: trigger body has unknown fields priority
   legacy-workflows/SKILL.md: no tool for GET https://workflows.eachlabs.run/api/v1/categories
   legacy-workflows/SKILL.md: trigger body is not JSON: oops
@@ -23,7 +21,6 @@ TODO(contract): 12
   synthetic-model/SKILL.md: no tool for POST https://api.eachlabs.ai/v1/unknown/route
   synthetic-model/SKILL.md: prediction body is not JSON: not json
   synthetic-model/SKILL.md: prediction body without model or input
-  synthetic-model/SKILL.md: each::sense call POST https://eachsense-agent.core.eachlabs.run/v1/chat/completions has no tool in this version
   synthetic-model/SKILL.md: no tool for GET https://other.example.com/v1/thing
   synthetic-model/SKILL.md: cannot read the URL of a command: curl --help
   synthetic-model/SKILL.md: unexpected line in a command block: echo done

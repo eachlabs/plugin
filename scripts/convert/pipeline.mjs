@@ -10,13 +10,14 @@ import {
   mapFencedBlocks,
   splitFrontmatter,
 } from "./markdown.mjs";
-import { deferredDoc, newReport } from "./report.mjs";
+import { newReport } from "./report.mjs";
 import { applyReferenceRewrites, applySkillRewrites, DESCRIPTION_OVERRIDES, DROPPED_SECTIONS, rewriteProse } from "./rewrites.mjs";
 import { listFiles, sourceCommit, writeFile } from "./source.mjs";
+import { template } from "./template.mjs";
 import { mediaSentence } from "./media.mjs";
 import { detectInputs, toolsSection } from "./tools.mjs";
 
-// Converts every skill under <source>/skills into <out> and writes <out>/DEFERRED.md.
+// Converts every skill under <source>/skills into <out> and writes <out>/SOURCE.md.
 export function convert({ source, out }) {
   const skillsDir = join(source, "skills");
   if (!existsSync(skillsDir)) throw new Error(`${skillsDir} does not exist`);
@@ -26,7 +27,7 @@ export function convert({ source, out }) {
     const skillDir = join(skillsDir, name);
     if (statSync(skillDir).isDirectory()) convertSkill(skillDir, name, out, report);
   }
-  writeFile(join(out, "DEFERRED.md"), deferredDoc(commit, report.deferred));
+  writeFile(join(out, "SOURCE.md"), template("source", { commit }) + "\n");
   return { commit, report };
 }
 
@@ -35,7 +36,6 @@ function convertSkill(skillDir, name, out, report) {
   if (!existsSync(skillFile)) return report.skipped.push({ name, reason: "no SKILL.md" });
   const text = readFileSync(skillFile, "utf8");
   const kind = classify(text, name);
-  if (kind === "deferred") return report.deferred.push({ name, reason: "each::sense is deferred" });
   if (kind === "no-known-host") return report.skipped.push({ name, reason: "calls no known host; nothing to convert" });
   const split = splitFrontmatter(text);
   if (!split) return report.skipped.push({ name, reason: "no frontmatter" });

@@ -4,6 +4,10 @@ Each release changes `version` in `.claude-plugin/plugin.json`,
 `.codex-plugin/plugin.json`, `.grok-plugin/plugin.json`, `hermes/plugin.json` and `server.json`;
 Claude, Codex, Grok Build and Hermes Agent update an installed plugin only when that number changes.
 
+## 0.4.4
+
+- Update the skills and use the current model lookup
+
 ## 0.4.3
 
 - Stop Hermes from blocking the plugin install

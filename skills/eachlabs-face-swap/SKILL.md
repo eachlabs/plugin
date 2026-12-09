@@ -5,7 +5,7 @@ description: "Swap faces between images using EachLabs AI. Use when the user wan
 
 # EachLabs Face Swap
 
-Swap faces between images and videos using the EachLabs Predictions API.
+Swap faces between images using the EachLabs Predictions API.
 
 ## Tools
 
@@ -18,7 +18,7 @@ In an app that shows no cards, such as Claude Code, Hermes Agent or another term
 | `get_model_schema` | `slug`; the model's input schema |
 | `run_model` | `model`, `version` (`"0.0.1"`), `input`, `count`; runs the model and waits for it. When the person asks for several variants of one prompt, make one call: set the model's own count parameter (`num_images`, `num_outputs`, `n`, `number_of_images`, `batch_size`, `num_samples`, whatever `get_model_schema` shows) when it has one, otherwise set `count` to the number asked for (up to 8). Never call `run_model` once per variant: each call shows its own result card, and the picker only appears when the variants arrive together |
 | `get_job` | `prediction_id`; the prediction with its status and output |
-| `request_file` | `prompt` saying what to upload, `accept` (`"image"`, `"video"`), `count` (the number of files the person mentioned), `max` (the most files the model takes for that input: the array's `maxItems` in `get_model_schema`, or the video tool's input limit); shows an upload card in the conversation and returns a `receipt_url`. In an app that shows cards, call it as soon as the model needs a file the person has not given as a URL; do not ask for a URL first, and mention that a URL works too. Then call `wait_for_upload` with the `receipt_url` right away: it returns each file's name, kind and `public_url` once the upload is done, and the `public_url` is the input URL. If it answers `waiting`, call it again. When a model takes files with different roles (a person and a garment, a source face and a target), show one card per role so each URL is unambiguous; otherwise one card takes the whole set, for example all the images of a slideshow |
+| `request_file` | `prompt` saying what to upload, `accept` (`"image"`), `count` (the number of files the person mentioned), `max` (the most files the model takes for that input: the array's `maxItems` in `get_model_schema`, or the video tool's input limit); shows an upload card in the conversation and returns a `receipt_url`. In an app that shows cards, call it as soon as the model needs a file the person has not given as a URL; do not ask for a URL first, and mention that a URL works too. Then call `wait_for_upload` with the `receipt_url` right away: it returns each file's name, kind and `public_url` once the upload is done, and the `public_url` is the input URL. If it answers `waiting`, call it again. When a model takes files with different roles (a person and a garment, a source face and a target), show one card per role so each URL is unambiguous; otherwise one card takes the whole set, for example all the images of a slideshow |
 | `wait_for_upload` | `receipt_url` from `request_file`; waits for the person's upload and returns the uploaded files with their `public_url` |
 | `request_parameters` | `model`, `version`, `input` (what you would pass to `run_model`), `prompt`; shows the model's settings as a card the person can adjust, and returns a `receipt_url`. Use it when the person asks to adjust or choose settings, or when the model has options the person did not mention (aspect ratio, duration, number of outputs) and the run costs more than a few cents; otherwise call `run_model` directly. Then call `wait_for_parameters` with the `receipt_url` right away and run the model with the `input` it returns. After the first run of a model in a conversation, end your reply with one markdown line of exactly this shape: `**Adjust generation settings:** <two or three of this model's settings in plain words, such as aspect ratio, duration or number of images>. Just ask.` Never use the words card, widget, tool or parameters in that line. Write it once per conversation, and skip it when the person has already adjusted settings |
 | `show_files` | `urls` (1 to 8 public URLs on each::labs storage), `title`; shows files the person already has as a result card: a picked variant, an earlier result, an uploaded input. No model runs |
@@ -40,7 +40,6 @@ When a result is an edit of an image or video the person gave, the result card h
 | AI Face Swap V1 | `aifaceswap-face-swap` | Image face swap |
 | Eachlabs Face Swap | `each-faceswap-v1` | Image face swap |
 | Face Swap (legacy) | `face-swap-new` | Image face swap |
-| Faceswap Video | `faceswap-video` | Video face swap |
 
 ## Examples
 
@@ -53,8 +52,8 @@ Call `run_model` with these arguments:
   "model": "aifaceswap-face-swap",
   "version": "0.0.1",
   "input": {
-    "target_image": "https://example.com/target-photo.jpg",
-    "swap_image": "https://example.com/source-face.jpg"
+    "source_image": "https://example.com/target-photo.jpg",
+    "face_image": "https://example.com/source-face.jpg"
   }
 }
 ```
@@ -68,23 +67,8 @@ Call `run_model` with these arguments:
   "model": "each-faceswap-v1",
   "version": "0.0.1",
   "input": {
-    "target_image": "https://example.com/target-photo.jpg",
-    "swap_image": "https://example.com/source-face.jpg"
-  }
-}
-```
-
-### Video Face Swap
-
-Call `run_model` with these arguments:
-
-```json
-{
-  "model": "faceswap-video",
-  "version": "0.0.1",
-  "input": {
-    "target_video": "https://example.com/target-video.mp4",
-    "swap_image": "https://example.com/source-face.jpg"
+    "source_image": "https://example.com/source-face.jpg",
+    "target_image_gif_or_video": "https://example.com/target-photo.jpg"
   }
 }
 ```

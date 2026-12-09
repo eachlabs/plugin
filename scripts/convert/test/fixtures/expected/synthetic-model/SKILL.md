@@ -70,8 +70,6 @@ TODO(contract): prediction body is not JSON: not json
 
 TODO(contract): prediction body without model or input
 
-TODO(contract): each::sense call POST https://eachsense-agent.core.eachlabs.run/v1/chat/completions has no tool in this version
-
 TODO(contract): no tool for GET https://other.example.com/v1/thing
 
 TODO(contract): cannot read the URL of a command: curl --help

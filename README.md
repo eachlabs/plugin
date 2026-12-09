@@ -117,12 +117,6 @@ settings. Ask to change any of them and the settings form appears.
 
 ## Limits
 
-- **each::sense skills are not included.** The public eachlabs/skills
-  collection also has skills that run through each::sense, the each::labs
-  agent. Access to each::sense is restricted to specific organizations, so
-  this plugin does not include those skills. Most of their tasks, such as
-  background removal, upscaling, trimming or watermarking, work through the
-  models and video tools above.
 - **Files live on each::labs storage.** Uploads and results are stored by
   each::labs and shown from there. Anyone who has a file's link can open it;
   the links are long random addresses, not listed anywhere. Files are kept for

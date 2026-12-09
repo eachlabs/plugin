@@ -22,7 +22,7 @@ jobs:
           out="$RUNNER_TEMP/hermes" && scripts/build-hermes.sh "$out" && test -f "$out/plugin.json" && test -f "$out/README.md" && diff -r skills "$out/skills"
       - name: Clone eachlabs/skills at the commit skills/ was made from
         run: |
-          commit="$(grep -oE 'at `[0-9a-f]{40}`' skills/DEFERRED.md | grep -oE '[0-9a-f]{40}')"
+          commit="$(grep -oE 'at `[0-9a-f]{40}`' skills/SOURCE.md | grep -oE '[0-9a-f]{40}')"
           git init -q "$RUNNER_TEMP/skills"
           git -C "$RUNNER_TEMP/skills" fetch -q --depth 1 https://github.com/eachlabs/skills "$commit"
           git -C "$RUNNER_TEMP/skills" checkout -q FETCH_HEAD
