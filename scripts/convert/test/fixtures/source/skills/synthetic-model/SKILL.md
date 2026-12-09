@@ -20,8 +20,8 @@ https://api.eachlabs.ai
 
 ## Quick Start
 
-1. **Check model** `GET https://api.eachlabs.ai/v1/model?slug=flux-2-pro` and read its `request_schema`.
-2. **Check schema** — `GET /v1/model?slug=<slug>`
+1. **Check model** `GET https://api.eachlabs.ai/v1/models/flux-2-pro` and read its `request_schema`.
+2. **Check schema** — `GET /v1/models/<slug>`
 3. **POST** `https://api.eachlabs.ai/v1/prediction` with the model and input.
 4. **Poll** `GET https://api.eachlabs.ai/v1/prediction/{id}` until it finishes, or use a webhook.
 
@@ -47,11 +47,10 @@ curl https://api.eachlabs.ai/v1/prediction/abc123 \
 ```
 
 ```bash
-curl https://api.eachlabs.ai/v1/model?slug=flux%2D2%2Dpro
+curl https://api.eachlabs.ai/v1/models/flux%2D2%2Dpro
 curl -X POST https://api.eachlabs.ai/v1/unknown/route -d '{"a": 1}'
 curl -X POST https://api.eachlabs.ai/v1/prediction -d 'not json'
 curl -X POST https://api.eachlabs.ai/v1/prediction -d '{"input": {"prompt": "no model"}}'
-curl -X POST https://eachsense-agent.core.eachlabs.run/v1/chat/completions -d '{"messages": []}'
 curl -X GET https://other.example.com/v1/thing
 curl --help
 echo done

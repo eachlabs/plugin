@@ -5,8 +5,6 @@ export const HOST_API = "api.eachlabs.ai";
 // The legacy workflows host; the current skill calls api.eachlabs.ai/v1/workflows.
 export const HOST_WORKFLOWS = "workflows.eachlabs.run";
 export const WORKFLOWS_PATH = /\/v1\/workflows\b/;
-export const HOST_SENSE = "eachsense-agent";
-export const SENSE_PATH = "/v1/chat/completions";
 
 const READ_EXECUTION =
   "Call `get_workflow_execution` with `execution_id` set to the id returned by `trigger_workflow`, and `wait: true` while it says `running`.";
@@ -27,8 +25,8 @@ export const HOSTS = [
       },
       {
         method: "GET",
-        path: /^\/v1\/model\?slug=/,
-        convert: (m, call) => [`Call \`get_model_schema\` with \`slug\` \`"${decodeURIComponent(call.path.split("slug=")[1])}"\`.`],
+        path: /^\/v1\/models\/([^/?]+)$/,
+        convert: (m) => [`Call \`get_model_schema\` with \`slug\` \`"${decodeURIComponent(m[1])}"\`.`],
       },
       {
         method: "POST",
@@ -91,9 +89,6 @@ export function convertCurl(cmd, ctx) {
       if (m) return row.convert(m, { path, body, bodyRaw }, ctx);
     }
     return todo(ctx, `no tool for ${method} ${url}`);
-  }
-  if (url.includes(HOST_SENSE) || url.includes(SENSE_PATH)) {
-    return todo(ctx, `each::sense call ${method} ${url} has no tool in this version`);
   }
   return todo(ctx, `no tool for ${method} ${url}`);
 }

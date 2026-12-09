@@ -45,7 +45,7 @@ describe("convertCurl: the endpoint table", () => {
   const cases = [
     ['curl -X POST https://api.eachlabs.ai/v1/prediction -d \'{"model": "m", "input": {}}\'', /^Call `run_model`/],
     ["curl https://api.eachlabs.ai/v1/prediction/abc", /^Call `get_job`/],
-    ["curl https://api.eachlabs.ai/v1/model?slug=flux%2D2", /`get_model_schema` with `slug` `"flux-2"`/],
+    ["curl https://api.eachlabs.ai/v1/models/flux%2D2", /`get_model_schema` with `slug` `"flux-2"`/],
     ["curl -X POST https://api.eachlabs.ai/v1/workflows/trigger/wf/v1 -d '{\"inputs\": {}}'", /^Call `trigger_workflow`/],
     ["curl https://api.eachlabs.ai/v1/workflows/executions/ex", /^Call `get_workflow_execution`/],
     ["curl https://api.eachlabs.ai/v1/workflows/wf", /^Call `get_workflow`/],
@@ -73,11 +73,6 @@ describe("convertCurl: the endpoint table", () => {
       assert.deepEqual(convertCurl(`curl ${url}`, ctx), [`TODO(contract): no tool for GET ${url}`]);
       assert.equal(ctx.todos.length, 1);
     }
-  });
-
-  test("an each::sense call is named as one", () => {
-    const ctx = newCtx();
-    assert.match(convertCurl("curl -X POST https://eachsense-agent.x/v1/chat/completions", ctx)[0], /each::sense call POST/);
   });
 
   test("a block without curl is kept as it is", () => {

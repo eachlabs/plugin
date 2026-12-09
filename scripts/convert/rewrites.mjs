@@ -5,7 +5,7 @@ import { template } from "./template.mjs";
 // Sections removed from every skill, matched on the heading. The connector
 // replaces the API key; the rest describe calls the plugin leaves out on purpose:
 // webhooks (the tools poll instead), creating workflows and versions, bulk
-// trigger, authoring rules, and the each::sense workflow builder.
+// trigger and authoring rules.
 export const DROPPED_SECTIONS = [
   /^## Authentication$/,
   /^## Base URL$/,
@@ -16,7 +16,6 @@ export const DROPPED_SECTIONS = [
   /^## Authoring Rules$/,
   /^## Webhooks$/,
   /^## Webhook \(alternative to polling\)$/,
-  /^## Workflow Builder via each::sense$/,
   /^## Example Workflow References$/,
 ];
 
@@ -26,9 +25,9 @@ export const DROPPED_LINES = [/X-API-Key/, /EACHLABS_API_KEY/, /scripts\//];
 // Rewrites applied, in order, to every line outside code.
 export const LINE_REWRITES = [
   {
-    re: /`GET (?:https:\/\/api\.eachlabs\.ai)?\/v1\/model\?slug=([^`]+)`/g,
+    re: /`GET (?:https:\/\/api\.eachlabs\.ai)?\/v1\/models\/([^`]+)`/g,
     to: (_, slug) =>
-      slug === "<slug>"
+      slug === "<slug>" || slug === "{slug}"
         ? "`get_model_schema` with `slug` set to the model slug"
         : `\`get_model_schema\` with \`slug\` \`"${slug}"\``,
   },

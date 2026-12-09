@@ -5,7 +5,7 @@ description: "Edit, transform, extend, upscale, and enhance videos using EachLab
 
 # EachLabs Video Edit
 
-Edit, transform, and enhance existing videos using 25+ AI models via the EachLabs Predictions API.
+Edit, transform, and enhance existing videos using 15+ AI models via the EachLabs Predictions API.
 
 ## Tools
 
@@ -42,7 +42,6 @@ When a result is an edit of an image or video the person gave, the result card h
 | Veo 3.1 Extend | `veo3-1-extend-video` | Best quality extension |
 | Veo 3.1 Fast Extend | `veo3-1-fast-extend-video` | Fast extension |
 | PixVerse v5 Extend | `pixverse-v5-extend` | PixVerse extension |
-| PixVerse v4.5 Extend | `pixverse-v4-5-extend` | Older PixVerse extension |
 
 ### Lip Sync & Talking Head
 
@@ -51,7 +50,6 @@ When a result is an edit of an image or video the person gave, the result card h
 | Sync Lipsync v2 Pro | `sync-lipsync-v2-pro` | Best lip sync quality |
 | PixVerse Lip Sync | `pixverse-lip-sync` | PixVerse lip sync |
 | LatentSync | `latentsync` | Open-source lip sync |
-| Video Retalking | `video-retalking` | Audio-based lip sync |
 
 ### Video Transformation
 
@@ -60,7 +58,6 @@ When a result is an edit of an image or video the person gave, the result card h
 | Runway Gen4 Aleph | `runway-gen4-aleph` | Video transformation |
 | Kling O1 Video Edit | `kling-o1-video-to-video-edit` | AI video editing |
 | Kling O1 V2V Reference | `kling-o1-video-to-video-reference` | Reference-based edit |
-| ByteDance Video Stylize | `bytedance-video-stylize` | Style transfer |
 | Wan v2.2 Animate Move | `wan-v2-2-14b-animate-move` | Motion animation |
 | Wan v2.2 Animate Replace | `wan-v2-2-14b-animate-replace` | Object replacement |
 
@@ -69,15 +66,12 @@ When a result is an edit of an image or video the person gave, the result card h
 | Model | Slug | Best For |
 |-------|------|----------|
 | Topaz Upscale Video | `topaz-upscale-video` | Best quality upscale |
-| Luma Ray 2 Video Reframe | `luma-dream-machine-ray-2-video-reframe` | Video reframing |
-| Luma Ray 2 Flash Reframe | `luma-dream-machine-ray-2-flash-video-reframe` | Fast reframing |
 
 ### Audio & Subtitles
 
 | Model | Slug | Best For |
 |-------|------|----------|
 | FFmpeg Merge Audio Video | `ffmpeg-api-merge-audio-video` | Merge audio track |
-| MMAudio V2 | `mm-audio-v-2` | Add audio to video |
 | MMAudio | `mmaudio` | Add audio to video |
 | Auto Subtitle | `auto-subtitle` | Generate subtitles |
 | Merge Videos | `merge-videos` | Concatenate videos |
@@ -92,14 +86,7 @@ When a result is an edit of an image or video the person gave, the result card h
 
 | Model | Slug | Best For |
 |-------|------|----------|
-| Motion Fast | `motion-fast` | Fast motion transfer |
 | Infinitalk V2V | `infinitalk-video-to-video` | Talking head from video |
-
-### Face Swap (Video)
-
-| Model | Slug | Best For |
-|-------|------|----------|
-| Faceswap Video | `faceswap-video` | Swap face in video |
 
 ## Prediction Flow
 

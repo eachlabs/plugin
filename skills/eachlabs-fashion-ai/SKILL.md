@@ -40,24 +40,18 @@ When a result is an edit of an image or video the person gave, the result card h
 | Task | Model | Slug |
 |------|-------|------|
 | Fashion model generation | GPT Image v1.5 | `gpt-image-v1-5-text-to-image` |
-| Virtual try-on (best) | Kolors Virtual Try-On | `kling-v1-5-kolors-virtual-try-on` |
+| Virtual try-on (best) | Bria Virtual Try-On | `bria-virtual-try-on` |
 | Virtual try-on (alt) | IDM VTON | `idm-vton` |
 | Garment on model | Wan v2.6 Image-to-Image | `wan-v2-6-image-to-image` |
-| Model photoshoot | Product Photo to Modelshoot | `product-photo-to-modelshoot` |
-| Photoshoot styling | Nano Banana Pro Photoshoot | `nano-banana-pro-photoshoot` |
-| Face/look consistency | Omni Zero | `omni-zero` |
 | Character consistency | Ideogram Character | `ideogram-character` |
 | Photomaker | Photomaker | `photomaker` |
-| Photomaker Style | Photomaker Style | `photomaker-style` |
 | Avatar generation | Instant ID | `instant-id` |
 | Soul styling | Higgsfield AI Soul | `higgsfield-ai-soul` |
-| Become image | Become Image | `become-image` |
 
 ### Training
 
 | Task | Model | Slug |
 |------|-------|------|
-| Brand style training | Z Image Trainer | `z-image-trainer` |
 | Portrait LoRA | Flux LoRA Portrait Trainer | `flux-lora-portrait-trainer` |
 
 ### Video
@@ -149,21 +143,20 @@ Call `run_model` with these arguments:
 }
 ```
 
-### Brand Style Training
+### Model Portrait Training
 
-Train a LoRA on your brand's visual style for consistent campaign imagery:
+Train a portrait LoRA on photos of one fashion model for a consistent face across a campaign:
 
 Call `run_model` with these arguments:
 
 ```json
 {
-  "model": "z-image-trainer",
+  "model": "flux-lora-portrait-trainer",
   "version": "0.0.1",
   "input": {
-    "image_data_url": "https://example.com/brand-photos.zip",
-    "default_caption": "brand editorial fashion photography style",
-    "training_type": "style",
-    "steps": 1500
+    "images_data_url": "https://example.com/model-photos.zip",
+    "trigger_phrase": "brandmodel",
+    "steps": 1000
   }
 }
 ```
