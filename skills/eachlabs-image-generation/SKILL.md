@@ -5,7 +5,7 @@ description: "Generate new images from text prompts using EachLabs AI models. Su
 
 # EachLabs Image Generation
 
-Generate new images from text prompts using 60+ AI models via the EachLabs Predictions API. For editing existing images (upscaling, background removal, style transfer, inpainting, face swap, 3D), see the `eachlabs-image-edit` skill.
+Generate new images from text prompts using 50+ AI models via the EachLabs Predictions API. For editing existing images (upscaling, background removal, style transfer, inpainting, face swap, 3D), see the `eachlabs-image-edit` skill.
 
 ## Tools
 
@@ -76,7 +76,6 @@ Poll until `status` is `"success"` or `"failed"`. The output image URL is in the
 | Gemini 3 Pro Image | `gemini-3-pro-image-preview` | Google's latest |
 | Imagen 4 | `imagen4-preview` | Google Imagen 4 |
 | Imagen 4 Fast | `imagen-4-fast` | Fast Google quality |
-| Reve | `reve-text-to-image` | Artistic text-to-image |
 | Hunyuan Image v3 | `hunyuan-image-v3-text-to-image` | Tencent's latest |
 | Ideogram V3 Turbo | `ideogram-v3-turbo` | Text in images |
 | Minimax | `minimax-text-to-image` | High quality |
@@ -89,7 +88,6 @@ Poll until `status` is `"success"` or `"failed"`. The output image URL is in the
 
 | Model | Slug | Best For |
 |-------|------|----------|
-| Z Image Trainer | `z-image-trainer` | Custom LoRA training |
 | Flux LoRA Portrait Trainer | `flux-lora-portrait-trainer` | Portrait LoRA |
 | Flux Turbo Trainer | `flux-turbo-trainer` | Fast LoRA training |
 

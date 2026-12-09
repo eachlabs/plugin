@@ -100,8 +100,8 @@ The sections below describe the `definition` that `get_workflow` returns, so tha
 | `choice` | Evaluate a condition and run `condition_met_branch` or `default_branch` |
 | `pass` | Return a fixed `result` |
 
-HTTP requests and Python code are not step types. They run as model steps through
-`eachlabs-http-step` (below) and `eachlabs-python-step` (private beta).
+HTTP requests and custom code are not step types. They run as model steps through
+`eachlabs-http-step` (below); for custom code, call your own HTTPS endpoint.
 
 ### Model Steps
 
